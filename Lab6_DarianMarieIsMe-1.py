@@ -4,8 +4,16 @@ This program is a user login system
 02/18/2026
 '''
 
-login_credentials = {
+login_credentials: dict[str, str] = {
     'guest': 'guest',
     'darian': 'cats_r_cool',
     'admin': 'password',
     'cool_cool': '987654321'}
+
+guest_string: str = 'Guest access.'
+
+security_string: str = 'Security Level 1.'
+
+unknown_string: str = 'User not found. Exiting.'
+
+wrong_password_string: str = 'Access denied.'
