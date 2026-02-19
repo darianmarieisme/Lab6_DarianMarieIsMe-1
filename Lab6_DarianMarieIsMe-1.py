@@ -21,15 +21,23 @@ system_fail_string: str = 'Too many failed attempts. Account locked.'
 
 username: str = input('Enter username: ')
 
+#Check username and access
+
 if username in login_credentials:
     if username == 'guest':
-        access_string: str = 'guest access.'
+        access_string: str = 'Guest Access.'
     else:
         access_string: str = 'Security Level 1.'
+
+    #Set password attempts to 3
     
     for i in range(3):
 
+        #Password input
+
         password: str = input('Enter password: ')
+
+        #Check password against entered username
 
         if login_credentials[username] == password:
             print(f"Welcome, {username}. You have {access_string}")
@@ -37,6 +45,8 @@ if username in login_credentials:
         else:
             print(wrong_password_string)
     else:
+        #system lockout
         print(system_fail_string)
 else:
+    #no user
     print(unknown_string)
