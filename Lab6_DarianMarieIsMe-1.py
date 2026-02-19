@@ -17,3 +17,14 @@ security_string: str = 'Security Level 1.'
 unknown_string: str = 'User not found. Exiting.'
 
 wrong_password_string: str = 'Access denied.'
+
+
+
+username: str = input('Enter username: ')
+if username in login_credentials:
+    if username == 'guest':
+        access_string: str = 'Guest access.'
+    else:
+        access_string: str = 'Security Level 1.'
+else:
+    print(unknown_string)
